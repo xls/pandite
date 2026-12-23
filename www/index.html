@@ -99,6 +99,14 @@ h2 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.12; margin: 0 0 14px; l
 .more a { color: var(--accent); }
 .os code, .os pre { font: 14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .os pre { margin: 0; padding: 11px 13px; border-radius: 10px; background: rgba(0,0,0,0.35); border: 1px solid var(--line); overflow-x: auto; }
+.cmdrow { position: relative; }
+.cmdrow pre { padding-right: 46px; }
+.copy { position: absolute; top: 50%; right: 7px; transform: translateY(-50%); width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.03); color: var(--dim); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.copy:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+.copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copy .i-done, .copy.done .i-copy { display: none; }
+.copy.done .i-done { display: block; }
+.copy.done { color: var(--accent); }
 
 .big { text-align: center; }
 .big .lead { margin: 0 auto; }
@@ -197,7 +205,7 @@ footer .right { margin-left: auto; }
     <h2 class="rise">Install</h2>
     <p class="lead rise">Pandite is free. Pick the way that suits your system.</p>
     <div class="split">
-      <div class="os rise"><h3>Any system, one command</h3><p>With Node.js 18 or later. It installs the latest release and updates an older one.</p><pre><code>npx pandite</code></pre></div>
+      <div class="os rise"><h3>Any system, one command</h3><p>With Node.js 18 or later. It installs the latest release and updates an older one.</p><div class="cmdrow"><pre><code>npx pandite</code></pre><button class="copy" type="button" data-copy="npx pandite" aria-label="Copy the command" title="Copy"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div></div>
       <div class="os rise"><h3>Windows</h3><p>Get Pandite from the Microsoft Store, run the setup program for x64 or ARM64 from the release page, or unpack the portable zip.</p><div class="acts"><a class="badge" href="https://apps.microsoft.com/detail/9P9CTBT2CSV0"><img src="ms-store-badge.svg" width="161" height="44" alt="Get it from Microsoft"></a> <a class="btn ghost" href="https://github.com/xls/pandite/releases/latest">Release files</a></div></div>
       <div class="os rise"><h3>macOS</h3><p>Open the disk image and drag Pandite to Applications. The app is signed and notarized by Apple.</p><a class="btn ghost" href="https://github.com/xls/pandite/releases/latest">Release files</a></div>
       <div class="os rise"><h3>Linux</h3><p>A .deb for Debian and Ubuntu, an .rpm for Fedora and openSUSE, and a tarball for every other system.</p><a class="btn ghost" href="https://github.com/xls/pandite/releases/latest">Release files</a></div>
@@ -280,6 +288,15 @@ footer .right { margin-left: auto; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
   });
 })();
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(b.dataset.copy).then(function () {
+      b.classList.add('done');
+      setTimeout(function () { b.classList.remove('done'); }, 1500);
+    });
+  });
+});
 </script>
 </body>
 </html>
