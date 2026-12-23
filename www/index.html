@@ -92,7 +92,8 @@ h2 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.12; margin: 0 0 14px; l
 .os h3 { margin: 0 0 8px; font-size: 19px; }
 .os p { margin: 0 0 12px; color: var(--dim); font-size: 15.5px; }
 .os .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.os .badge { display: block; line-height: 0; }
+.os .badge { display: block; line-height: 0; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 6px; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+.os .badge:hover { border-color: rgba(255, 255, 255, 0.55); transform: translateY(-2px); }
 .os .badge img { display: block; height: 44px; width: auto; }
 .more { margin: 26px 0 0; color: var(--dim); font-size: 15.5px; }
 .more a { color: var(--accent); }
