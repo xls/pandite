@@ -91,7 +91,8 @@ h2 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.12; margin: 0 0 14px; l
 .os { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
 .os h3 { margin: 0 0 8px; font-size: 19px; }
 .os p { margin: 0 0 12px; color: var(--dim); font-size: 15.5px; }
-.os .badge { display: inline-block; vertical-align: middle; margin-right: 8px; line-height: 0; }
+.os .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.os .badge { display: block; line-height: 0; }
 .os .badge img { display: block; height: 44px; width: auto; }
 .more { margin: 26px 0 0; color: var(--dim); font-size: 15.5px; }
 .more a { color: var(--accent); }
@@ -196,7 +197,7 @@ footer .right { margin-left: auto; }
     <p class="lead rise">Pandite is free. Pick the way that suits your system.</p>
     <div class="split">
       <div class="os rise"><h3>Any system, one command</h3><p>With Node.js 18 or later. It installs the latest release and updates an older one.</p><pre><code>npx pandite</code></pre></div>
-      <div class="os rise"><h3>Windows</h3><p>Get Pandite from the Microsoft Store, run the setup program for x64 or ARM64 from the release page, or unpack the portable zip.</p><a class="badge" href="https://apps.microsoft.com/detail/9P9CTBT2CSV0"><img src="ms-store-badge.svg" width="161" height="44" alt="Get it from Microsoft"></a> <a class="btn ghost" href="https://github.com/xls/pandite/releases/latest">Release files</a></div>
+      <div class="os rise"><h3>Windows</h3><p>Get Pandite from the Microsoft Store, run the setup program for x64 or ARM64 from the release page, or unpack the portable zip.</p><div class="acts"><a class="badge" href="https://apps.microsoft.com/detail/9P9CTBT2CSV0"><img src="ms-store-badge.svg" width="161" height="44" alt="Get it from Microsoft"></a> <a class="btn ghost" href="https://github.com/xls/pandite/releases/latest">Release files</a></div></div>
       <div class="os rise"><h3>macOS</h3><p>Open the disk image and drag Pandite to Applications. The app is signed and notarized by Apple.</p><a class="btn ghost" href="https://github.com/xls/pandite/releases/latest">Release files</a></div>
       <div class="os rise"><h3>Linux</h3><p>A .deb for Debian and Ubuntu, an .rpm for Fedora and openSUSE, and a tarball for every other system.</p><a class="btn ghost" href="https://github.com/xls/pandite/releases/latest">Release files</a></div>
     </div>
